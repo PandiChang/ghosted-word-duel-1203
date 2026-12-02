@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHOSTED! — the word duel where finishing loses</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <svg class="ghost-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3c9 0 15 7.2 15 16.4V43l-5-4.2L29 43l-5-4.2L19 43l-5-4.2L9 43V19.4C9 10.2 15 3 24 3Z" fill="#f4f1ff"/><circle cx="17.5" cy="20" r="3" fill="#241d4d"/><circle cx="30.5" cy="20" r="3" fill="#241d4d"/><path d="M19 30c1.6 1.8 3.4 2.6 5 2.6s3.4-.8 5-2.6" stroke="#241d4d" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <span class="brand-name">GHOSTED!</span>
+    </div>
+    <div class="top-actions">
+      <button id="help-btn" class="ghost-btn" type="button">How to play</button>
+      <button id="mute-btn" class="ghost-btn" type="button">Sound: on</button>
+    </div>
+  </header>
+
+  <!-- Title screen: the pitch, the difficulty, and the whole how-to panel,
+       so a first screenshot already carries the rules to the reader. -->
+  <section id="screen-title">
+    <div class="title-grid">
+      <div class="title-left">
+        <h1>GHOSTED!</h1>
+        <p class="pitch">The word duel where <strong>finishing loses</strong>. You and the Ghost take turns adding one letter to a growing fragment. Complete a word — and the round is gone.</p>
+        <div class="difficulty" role="group" aria-label="Difficulty">
+          <span class="difficulty-label">The Ghost plays…</span>
+          <div class="difficulty-row">
+            <button type="button" class="level-btn" data-level="friendly">Friendly<small>learning the ropes</small></button>
+            <button type="button" class="level-btn selected" data-level="sharp">Sharp<small>rarely slips</small></button>
+            <button type="button" class="level-btn" data-level="ruthless">Ruthless<small>never slips</small></button>
+          </div>
+        </div>
+        <button id="play-btn" type="button">Start the duel</button>
+        <p id="best-line" class="best-line"></p>
+      </div>
+      <aside class="howto" id="howto-panel">
+        <h2>How to play</h2>
+        <ul>
+          <li><strong>Take turns adding ONE letter</strong> to the fragment in the middle. Click the letter keys, or type on your keyboard.</li>
+          <li><strong>Finish a word of 4+ letters and you lose the round.</strong> The loser collects the next letter of <em>G-H-O-S-T</em>. Collect all five and the match is lost.</li>
+          <li><strong>Smell a bluff?</strong> Hit <em>CHALLENGE</em>. If no word begins with the fragment, the player who added the last letter loses the round.</li>
+          <li><strong>Challenged yourself?</strong> You have 20 seconds to type a real word the fragment grows into.</li>
+          <li><strong>The counter is public:</strong> it shows how many words still begin with the fragment. At zero, someone is bluffing.</li>
+          <li><strong>Every 3rd round is a HAUNT round:</strong> even a 3-letter word finishes you.</li>
+          <li>The dictionary holds the 9,502 commonest English words — no obscure dictionary dives, every proof is a word you know.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- The duel screen. -->
+  <section id="screen-game" hidden>
+    <div class="scoreboard">
+      <div class="side" id="side-you">
+        <span class="side-name">YOU</span>
+        <span class="ghost-track" id="track-you"></span>
+      </div>
+      <div class="round-box">
+        <div id="round-label">ROUND 1</div>
+        <div id="score-label">SCORE 0</div>
+      </div>
+      <div class="side" id="side-ghost">
+        <span class="side-name">THE GHOST</span>
+        <span class="ghost-track" id="track-ghost"></span>
+      </div>
+    </div>
+
+    <div id="stage">
+      <div id="frag-row" aria-live="polite"></div>
+      <div id="turn-line">Your move — add a letter.</div>
+      <div id="meter-wrap">
+        <div id="meter-bar"><div id="meter-fill"></div></div>
+        <div id="meter-text"></div>
+      </div>
+      <div id="message-line"></div>
+    </div>
+
+    <div id="proof-panel" hidden>
+      <div class="proof-title">The Ghost calls your bluff!</div>
+      <div class="proof-sub">Type a real word the fragment grows into:</div>
+      <div class="proof-row">
+        <input id="proof-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your proof word">
+        <button id="proof-btn" type="button">Prove it</button>
+        <button id="concede-btn" type="button">Can't — concede</button>
+      </div>
+      <div id="proof-clock"><div id="proof-clock-fill"></div></div>
+      <div id="proof-note"></div>
+    </div>
+
+    <div id="action-row">
+      <button id="challenge-btn" type="button">⚑ Challenge — no word begins with this</button>
+      <button id="quit-btn" type="button">Abandon match</button>
+    </div>
+
+    <div id="keyboard" aria-label="Letter keys"></div>
+
+    <div id="banner" hidden>
+      <div id="banner-card">
+        <div id="banner-word"></div>
+        <div id="banner-text"></div>
+        <button id="banner-btn" type="button">Next round</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- The end screen. -->
+  <section id="screen-end" hidden>
+    <h1 id="end-title">You win!</h1>
+    <p id="end-sub"></p>
+    <div id="end-score"></div>
+    <div id="end-stats"></div>
+    <h2 class="recap-title">How the rounds went</h2>
+    <ol id="recap-list"></ol>
+    <div class="end-actions">
+      <button id="again-btn" type="button">Play again</button>
+      <button id="menu-btn" type="button">Change difficulty</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
